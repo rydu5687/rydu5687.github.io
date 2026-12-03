@@ -3,7 +3,7 @@
 ========================================= */
 
 const header = document.querySelector(".site-header");
-const sections = document.querySelectorAll("section[id]");
+const sections = document.querySelectorAll("section[id], .model-category[id]");
 const navLinks = document.querySelectorAll(".navigation a");
 const natureLayer = document.getElementById("nature-layer");
 
@@ -261,10 +261,12 @@ carousels.forEach((carousel) => {
 
     carousel.addEventListener("keydown", (event) => {
         if (event.key === "ArrowLeft") {
+            event.preventDefault();
             showSlide(currentIndex - 1);
         }
 
         if (event.key === "ArrowRight") {
+            event.preventDefault();
             showSlide(currentIndex + 1);
         }
     });

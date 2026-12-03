@@ -617,7 +617,7 @@ section[id],
 }
 
 /* Preserve complete Blender model sheets in the Models section. */
-#models .carousel-image img {
+:is(#models, #assets) .carousel-image img {
     object-fit: contain;
     padding: 10px;
 }
@@ -1047,7 +1047,7 @@ footer a:hover {
    MODEL DESCRIPTION POSITION
 ========================================= */
 
-#models .carousel-description {
+:is(#models, #assets) .carousel-description {
     grid-template-columns: 300px 1fr;
     column-gap: 40px;
 }
@@ -1273,14 +1273,14 @@ footer a:hover {
         padding: 6px;
     }
 
-    #models .carousel-image {
+    :is(#models, #assets) .carousel-image {
         width: 100%;
         height: auto;
         min-height: 0;
         aspect-ratio: 4 / 3;
     }
 
-    #models .carousel-image img {
+    :is(#models, #assets) .carousel-image img {
         width: 100%;
         height: 100%;
         object-fit: contain;
@@ -1306,7 +1306,7 @@ footer a:hover {
     }
 
     /* Override desktop's 300px + 1fr description layout on phones. */
-    #models .carousel-description,
+    :is(#models, #assets) .carousel-description,
     #environments .carousel-description,
     .carousel-description {
         display: grid;
@@ -1448,7 +1448,7 @@ footer a:hover {
         gap: 10px;
     }
 
-    #models .carousel-image {
+    :is(#models, #assets) .carousel-image {
         aspect-ratio: 1 / 1;
     }
 
@@ -1465,3 +1465,85 @@ footer a:hover {
         height: 38px;
     }
 }
+
+
+/* Three-page portfolio / responsive single-image galleries */
+.roblox-page .portfolio-carousel { max-width: 960px; margin-inline: auto; }
+.roblox-page #environments .portfolio-carousel { max-width: 1120px; }
+.roblox-page .carousel-images { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.roblox-page :is(#models, #assets) .carousel-image, .roblox-page #environments .carousel-image { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 10; max-height: 65vh; }
+.roblox-page #environments .carousel-image { aspect-ratio: 16 / 9; }
+.roblox-page .carousel-image img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.roblox-page .carousel-image:hover img { transform: none; filter: brightness(1); }
+.site-header .navigation { min-width: 0; overflow-x: auto; padding-block: 5px; }
+.site-header .navigation a { flex-shrink: 0; white-space: nowrap; }
+.roblox-page .navigation { gap: clamp(10px, 1.5vw, 24px); }
+.roblox-page .navigation a { font-size: clamp(9px, 1vw, 13px); }
+.landing-page main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 110px 6% 60px; position: relative; }
+.landing-content { width: min(100%, 1000px); text-align: center; }
+.landing-content h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; }
+.landing-content h1 span { color: var(--sage); }
+.landing-subtitle { color: var(--muted); margin-top: 14px; }
+.landing-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; text-align: left; }
+.landing-option { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(135deg, rgba(156,175,136,.08), var(--bg-card)); transition: transform .25s, border-color .25s; }
+.landing-option:hover, .landing-option:focus-visible { transform: translateY(-4px); border-color: var(--sage); }
+.landing-option h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 500; margin: 12px 0; line-height: 1.2; }
+.landing-option p { color: var(--muted); margin-bottom: 28px; }
+.landing-enter { margin-top: auto; color: var(--sage-light); }
+.commission-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 5px 12px; border: 1px solid #527452; border-radius: 100px; color: #b9dfb3; background: #243a29; font-size: 12px; }
+.commission-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a9d9a0; }
+@media (max-width: 768px) {
+ .landing-options { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+ .roblox-page :is(#models, #assets) .carousel-image { aspect-ratio: 4 / 3; max-height: none; }
+ .roblox-page #environments .carousel-image { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+ .spore, .floating-leaf, .cursor-glow { display: none; }
+ .reveal { opacity: 1; transform: none; transition: none; }
+ .carousel-slide { animation: none; }
+}
+
+/* Compact portfolio revision */
+.professional-page .vr-detail-grid { margin-top: 0; margin-bottom: clamp(32px, 5vw, 70px); }
+.professional-page .project-info { grid-template-columns: minmax(0, 1fr); }
+.professional-page .project-video { max-width: 1000px; }
+.roblox-page .site-header .navigation { overflow: visible; flex-wrap: wrap; justify-content: flex-end; gap: 8px clamp(10px, 1.4vw, 22px); }
+.roblox-page .site-header { gap: 16px; }
+.roblox-page .logo { flex-shrink: 0; }
+.roblox-page .work-section, .roblox-page .archive-section { padding-block: clamp(40px, 5vw, 76px); }
+.roblox-page .section-header { margin-bottom: 32px; }
+.roblox-page .model-category { margin-bottom: clamp(48px, 6vw, 90px); }
+.roblox-page .model-category:last-child { margin-bottom: 0; }
+.roblox-page .model-category-header { margin-bottom: 24px; }
+.roblox-page :is(#models, #assets) .portfolio-carousel, .roblox-page #environments .portfolio-carousel { max-width: 1320px; }
+.roblox-page .carousel-slide.active { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
+.roblox-page :is(#models, #assets) .carousel-description, .roblox-page #environments .carousel-description { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+.roblox-page .carousel-images { min-width: 0; }
+.roblox-page .carousel-controls { margin-top: 18px; padding-block: 14px; }
+.roblox-page .carousel-index { margin-top: 12px; }
+@media (max-width: 768px) {
+ .roblox-page .carousel-slide.active { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+ .roblox-page .carousel-images { grid-row: 1; }
+ .roblox-page .site-header .navigation { gap: 5px 10px; }
+ .roblox-page section[id], .roblox-page .model-category[id] { scroll-margin-top: 120px; }
+ .roblox-page .about-section { padding-top: 145px; }
+}
+
+/* Professional navigation: wrap instead of scrolling. */
+.professional-page .site-header .navigation {
+    overflow: visible;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px clamp(10px, 1.4vw, 22px);
+}
+.professional-page .site-header { gap: 16px; }
+.professional-page .logo { flex-shrink: 0; }
+@media (max-width: 768px) {
+    .professional-page .site-header .navigation { gap: 5px 10px; }
+    .professional-page section[id] { scroll-margin-top: 120px; }
+    .professional-page .about-section { padding-top: 145px; }
+}
+
+/* Align carousel descriptions with the top of the artwork. */
+.roblox-page .carousel-slide.active > .carousel-description { align-self: start; }
